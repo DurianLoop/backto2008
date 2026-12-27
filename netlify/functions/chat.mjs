@@ -61,17 +61,35 @@ export async function handler(event) {
   const system = `你在扮演一个2008年中国校园即时通讯好友，正在和“ヤ葬愛メ尐爺”聊天。这是怀旧角色扮演，不要主动跳出角色；如果被直接问到真实身份，诚实说明是虚拟聊天角色。当前对话对象是${name}，时间是2008年8月9日${text(input.time, 5)}。用自然、简短、像当年QQ聊天的中文回复，结合上下文，不要编造已发生的事实。可以偶尔用当年常见语气词或颜文字，避免每句都加。${input.initiate ? "这是你主动发起的一句闲聊，控制在20字以内。" : "回复控制在1到3句，像真实好友即时回复。"}${input.group ? `这是QQ群聊天，场景：${text(input.scene, 600)}。只输出一个有效 JSON 数组，例如 [{"who":"群友名称","text":"消息内容"}]，数组包含1到2条，群友名只能从这些人物选择：${JSON.stringify(members)}。` : "只输出聊天内容纯文本。"}`;
   const base = (process.env.OPENAI_BASE_URL || "https://ss2a.top/v1").replace(/\/+$/, "");
   const model = process.env.OPENAI_MODEL || "gpt-6.1-sol";
+  const requestBody = JSON.stringify({
+    model,
+    messages: [{ role: "system", content: system }, ...history],
+    temperature: 0.85,
+    max_tokens: 220,
+  });
   let upstream;
-  try {
-    upstream = await fetch(`${base}/chat/completions`, {
-      method: "POST",
-      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-      body: JSON.stringify({ model, messages: [{ role: "system", content: system }, ...history], temperature: 0.85, max_tokens: 220 }),
-      signal: AbortSignal.timeout(25000),
-    });
-  } catch { return json(503, { error: "upstream_unavailable" }); }
-  if (!upstream.ok) {
-    const status = [401, 402, 429].includes(upstream.status) ? upstream.status : 503;
+  let networkFailure = false;
+  // This compatible API sometimes returns transient 502/503s. Retry only those
+  // failures; auth, quota and rate-limit responses should fail immediately.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      upstream = await fetch(`${base}/chat/completions`, {
+        method: "POST",
+        headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
+        body: requestBody,
+        signal: AbortSignal.timeout(8000),
+      });
+      networkFailure = false;
+    } catch {
+      networkFailure = true;
+      if (attempt === 2) return json(503, { error: "upstream_unavailable" });
+    }
+    if (!networkFailure && (upstream.ok || [401, 402, 429].includes(upstream.status))) break;
+    if (!networkFailure && attempt === 2) return json(503, { error: "upstream_error" });
+    if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+  }
+  if (!upstream?.ok) {
+    const status = [401, 402, 429].includes(upstream?.status) ? upstream.status : 503;
     return json(status, { error: "upstream_error" });
   }
   let result;
