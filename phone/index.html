@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#353a3a">
+  <meta name="description" content="一台重新按回来的老式功能手机。只用手机按键操作。">
+  <title>2008 · 按键手机</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./app.mjs?v=5"></script>
+</head>
+<body>
+  <main class="phone-stage" id="phone-stage">
+    <section class="phone" id="phone" aria-label="按键手机">
+      <button id="power-key" class="power-key hardware" data-key="power" aria-label="长按电源键"></button>
+      <div class="phone-top"><div class="earpiece"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phone-brand">NOKIA</div></div>
+      <div class="screen-bezel"><div class="lcd is-off" id="lcd" aria-label="手机屏幕"><div id="screen"></div><div id="phone-toast" role="status" aria-live="polite"></div></div><span class="screen-shine"></span></div>
+      <div class="control-deck" aria-label="手机功能键">
+        <div class="control-column"><button class="hardware soft-key" data-key="softleft" aria-label="左软键"><span>—</span></button><button class="hardware call-key" data-key="call" aria-label="拨号键"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M4 14V9c4-5 14-5 18 0v5h-5V10c-3-1-5-1-8 0v4z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div>
+        <div class="dpad" role="group" aria-label="五向导航键"><button class="hardware direction up" data-key="up" aria-label="上"><span></span></button><button class="hardware direction left" data-key="left" aria-label="左"><span></span></button><button class="hardware ok-key" data-key="ok" aria-label="确认键"><span></span></button><button class="hardware direction right" data-key="right" aria-label="右"><span></span></button><button class="hardware direction down" data-key="down" aria-label="下"><span></span></button></div>
+        <div class="control-column"><button class="hardware soft-key" data-key="softright" aria-label="右软键"><span>—</span></button><button class="hardware end-key" data-key="end" aria-label="挂机键"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M4 14V9c4-5 14-5 18 0v5h-5V10c-3-1-5-1-8 0v4z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="keypad" aria-label="九宫格数字键盘">
+        <button class="hardware number-key" data-key="1" aria-label="数字1"><span>1</span><small>○○</small></button>
+        <button class="hardware number-key" data-key="2" aria-label="数字2 ABC"><span>2</span><small>abc</small></button>
+        <button class="hardware number-key" data-key="3" aria-label="数字3 DEF"><span>3</span><small>def</small></button>
+        <button class="hardware number-key" data-key="4" aria-label="数字4 GHI"><span>4</span><small>ghi</small></button>
+        <button class="hardware number-key" data-key="5" aria-label="数字5 JKL"><span>5</span><small>jkl</small><i class="key-dot"></i></button>
+        <button class="hardware number-key" data-key="6" aria-label="数字6 MNO"><span>6</span><small>mno</small></button>
+        <button class="hardware number-key" data-key="7" aria-label="数字7 PQRS"><span>7</span><small>pqrs</small></button>
+        <button class="hardware number-key" data-key="8" aria-label="数字8 TUV"><span>8</span><small>tuv</small></button>
+        <button class="hardware number-key" data-key="9" aria-label="数字9 WXYZ"><span>9</span><small>wxyz</small></button>
+        <button class="hardware number-key symbol-key" data-key="*" aria-label="星号键"><span>＊</span><small>+</small></button>
+        <button class="hardware number-key" data-key="0" aria-label="数字0 空格"><span>0</span><small>⌴</small></button>
+        <button class="hardware number-key symbol-key" data-key="#" aria-label="井号键"><span>＃</span><small>⇧</small></button>
+      </div>
+      <div class="phone-bottom"><span></span><i></i><span></span></div>
+    </section>
+  </main>
+  <noscript><p class="no-script">请启用 JavaScript 后按电源键开机。</p></noscript>
+</body>
+</html>
