@@ -56,3 +56,4 @@ button:focus-visible{outline:2px solid #9fd6f1;outline-offset:3px}
 @media(max-height:690px){.phone{padding-top:12px;padding-bottom:8px}.phone-top{height:50px}.keypad{grid-template-rows:repeat(4,36px);gap:3px 4px}.control-deck{height:75px;margin-bottom:4px}}
 @media(max-height:600px){.phone{transform-origin:top center}}
 @media(prefers-reduced-motion:reduce){.phone,.hardware{transition:none!important}}
+#nl-badge-frame{display:none!important}
