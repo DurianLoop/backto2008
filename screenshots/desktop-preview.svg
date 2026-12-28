@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Return to 2008 desktop preview</title>
+  <desc id="desc">A Windows XP-inspired blue-sky desktop with shortcuts, a QQ 2008 login window and taskbar.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1556bd"/><stop offset=".62" stop-color="#75b9ee"/><stop offset="1" stop-color="#d4ebff"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#8ab933"/><stop offset="1" stop-color="#3c7d18"/></linearGradient>
+    <linearGradient id="task" x2="0" y2="1"><stop stop-color="#53a7f2"/><stop offset=".48" stop-color="#1767c5"/><stop offset="1" stop-color="#0c4aa6"/></linearGradient>
+    <linearGradient id="win" x2="0" y2="1"><stop stop-color="#2c83e8"/><stop offset="1" stop-color="#0753ad"/></linearGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8f2fb"/></linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#102d50" flood-opacity=".36"/></filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".88">
+    <ellipse cx="1000" cy="132" rx="145" ry="39"/><ellipse cx="1100" cy="119" rx="108" ry="54"/><ellipse cx="904" cy="148" rx="92" ry="31"/>
+    <ellipse cx="723" cy="203" rx="90" ry="23" opacity=".55"/><ellipse cx="786" cy="194" rx="68" ry="34" opacity=".55"/>
+  </g>
+  <path d="M0 484 C178 451 340 471 480 432 C636 389 779 447 932 414 C1070 385 1173 420 1280 398 L1280 720 L0 720Z" fill="url(#hill)"/>
+  <path d="M0 502 C248 470 420 517 655 467 C897 415 1079 470 1280 431" fill="none" stroke="#b2d56b" stroke-width="4" opacity=".45"/>
+  <g font-family="Arial,'Microsoft YaHei',sans-serif" font-size="13" text-anchor="middle" fill="#fff" stroke="#173453" stroke-width="2.4" paint-order="stroke">
+    <g transform="translate(28 25)"><rect width="36" height="32" rx="5" fill="#4f8bd6" stroke="#d7eaff"/><path d="M5 10h26v17H5z" fill="#89c1f3" stroke="none"/><text x="18" y="52" stroke-width="2">我的文档</text></g>
+    <g transform="translate(95 25)"><rect width="36" height="32" rx="5" fill="#e3b84e" stroke="#fff0a6"/><path d="M4 9h28v18H4z" fill="#f2d676" stroke="none"/><text x="18" y="52" stroke-width="2">新建文件夹</text></g>
+    <g transform="translate(28 97)"><rect width="36" height="32" rx="5" fill="#d9e7ec" stroke="#fff"/><rect x="4" y="7" width="28" height="19" fill="#70b4db" stroke="none"/><text x="18" y="52" stroke-width="2">我的电脑</text></g>
+    <g transform="translate(95 97)"><rect width="36" height="32" rx="5" fill="#c8e3ff" stroke="#fff"/><path d="M7 7h22v21H7z" fill="#fff" stroke="none"/><path d="M11 12h14M11 17h14M11 22h10" stroke="#4384bc" stroke-width="2"/><text x="18" y="52" stroke-width="2">暑假作业.txt</text></g>
+    <g transform="translate(28 169)"><circle cx="18" cy="15" r="14" fill="#74d7ff" stroke="#fff"/><path d="M8 17q10-16 20-2" fill="none" stroke="#fff" stroke-width="3"/><text x="18" y="52" stroke-width="2">Internet Explorer</text></g>
+    <g transform="translate(95 169)"><circle cx="18" cy="15" r="14" fill="#1685d0" stroke="#fff"/><text x="18" y="21" font-size="20" stroke="none" fill="#fff">Q</text><text x="18" y="52" stroke-width="2">腾讯QQ</text></g>
+  </g>
+  <g filter="url(#shadow)" transform="translate(493 194)">
+    <rect width="294" height="275" rx="8" fill="#174d8d" stroke="#062d62" stroke-width="2"/>
+    <path d="M4 9a5 5 0 0 1 5-5h276a5 5 0 0 1 5 5v31H4z" fill="url(#win)"/>
+    <circle cx="23" cy="23" r="12" fill="#f3f7fc"/><text x="23" y="28" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#1680c7">Q</text>
+    <text x="44" y="27" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#fff">QQ用户登录</text>
+    <g transform="translate(248 12)"><rect width="17" height="15" rx="2" fill="#83b9ed" stroke="#d9edff"/><path d="M4 11h9" stroke="#14477c" stroke-width="2"/><rect x="21" width="17" height="15" rx="2" fill="#83b9ed" stroke="#d9edff"/><path d="M25 4h9v7h-9z" fill="none" stroke="#14477c"/><rect x="42" width="17" height="15" rx="2" fill="#d9534f" stroke="#ffdedb"/><path d="M47 4l7 7m0-7l-7 7" stroke="#fff" stroke-width="1.5"/></g>
+    <rect x="10" y="42" width="274" height="220" rx="3" fill="url(#panel)"/>
+    <rect x="10" y="42" width="274" height="48" fill="#d5eafa"/>
+    <circle cx="39" cy="66" r="22" fill="#fff"/><text x="39" y="73" text-anchor="middle" font-family="Arial" font-size="26" font-weight="700" fill="#1788ca">Q</text>
+    <text x="68" y="65" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#f1a933">2008</text><text x="68" y="81" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#4a6782">群聚精彩　共享盛事</text>
+    <g font-family="Arial,'Microsoft YaHei',sans-serif" font-size="12" fill="#3d4b57">
+      <text x="24" y="116">QQ号码</text><text x="24" y="150">QQ密码</text><text x="24" y="183">状态：</text>
+    </g>
+    <rect x="91" y="100" width="145" height="24" rx="2" fill="#fff" stroke="#95a9bb"/><text x="101" y="117" font-family="Arial,sans-serif" font-size="12" fill="#28343e">428016529</text>
+    <rect x="91" y="134" width="145" height="24" rx="2" fill="#fff" stroke="#95a9bb"/><text x="101" y="151" font-family="Arial,sans-serif" font-size="13" fill="#28343e">••••••••••••••</text>
+    <circle cx="101" cy="181" r="5" fill="#65b941"/><text x="113" y="185" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="11" fill="#35424d">在线　⌄　□ 自动登录</text>
+    <rect x="21" y="201" width="64" height="24" rx="3" fill="#f5f8fb" stroke="#8fa6b9"/><text x="53" y="217" text-anchor="middle" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#344a5e">查杀木马</text>
+    <rect x="100" y="201" width="64" height="24" rx="3" fill="#f5f8fb" stroke="#8fa6b9"/><text x="132" y="217" text-anchor="middle" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#344a5e">设置 ▾</text>
+    <rect x="208" y="201" width="62" height="24" rx="3" fill="#e8f2fd" stroke="#5485ad"/><text x="239" y="217" text-anchor="middle" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#264f75">登录</text>
+    <path d="M20 239h254" stroke="#d4dfe8"/><text x="25" y="253" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="9" fill="#51606e">✓ 安全提示：请勿向他人透露您的密码。</text>
+  </g>
+  <rect x="0" y="690" width="1280" height="30" fill="url(#task)"/>
+  <path d="M0 690h1280" stroke="#93caff" stroke-width="2"/>
+  <rect x="4" y="693" width="95" height="24" rx="12" fill="#328c38" stroke="#b1e696"/><text x="50" y="710" text-anchor="middle" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#fff">✿ 开始</text>
+  <rect x="108" y="694" width="147" height="22" rx="3" fill="#1a58a4" stroke="#a5d6ff"/><circle cx="121" cy="705" r="8" fill="#fff"/><text x="121" y="709" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#177cb6">Q</text><text x="135" y="709" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="11" fill="#fff">QQ用户登录</text>
+  <text x="1137" y="710" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="11" fill="#fff">CH　🔊　14:08</text>
+  <rect x="1100" y="647" width="158" height="34" rx="17" fill="#1a2934" opacity=".92"/><text x="1179" y="669" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#e7f2fb">✣ Powered by Netlify</text>
+</svg>
