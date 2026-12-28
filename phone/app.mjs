@@ -480,7 +480,13 @@ function fitPhone() {
   const x=(parseFloat(css.getPropertyValue('--safe-x'))||0)*2;
   const top=parseFloat(css.getPropertyValue('--safe-top'))||0;
   const bottom=parseFloat(css.getPropertyValue('--safe-bottom'))||0;
-  const scale=Math.min(1,Math.max(.55,(window.innerWidth-x-10)/w),Math.max(.55,(window.innerHeight-top-bottom-14)/h));
+  const viewport=window.visualViewport;
+  const vw=viewport?.width||window.innerWidth;
+  const vh=viewport?.height||window.innerHeight;
+  const handset=Math.min(vw,vh)<=600;
+  const margin=handset?4:10;
+  const ceiling=handset?1.8:1;
+  const scale=Math.min(ceiling,Math.max(.35,(vw-x-margin*2)/w),Math.max(.35,(vh-top-bottom-margin*2)/h));
   phone.style.transform=`scale(${scale})`;stage.style.width=`${w*scale}px`;stage.style.height=`${h*scale}px`;
 }
 let powerTimer=0;
@@ -491,7 +497,7 @@ document.addEventListener('pointerdown',e=>{const key=e.target.closest('.hardwar
 document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release);
 document.querySelectorAll('.hardware:not(#power-key)').forEach(key=>key.addEventListener('click',()=>handleKey(key.dataset.key)));
 powerKey.addEventListener('click',e=>e.preventDefault());
-window.addEventListener('resize',fitPhone,{passive:true});window.addEventListener('orientationchange',()=>requestAnimationFrame(fitPhone),{passive:true});
+window.addEventListener('resize',fitPhone,{passive:true});window.visualViewport?.addEventListener('resize',()=>requestAnimationFrame(fitPhone),{passive:true});window.addEventListener('orientationchange',()=>requestAnimationFrame(fitPhone),{passive:true});
 window.addEventListener('blur',()=>{release();if(state.route==='game'&&!state.game?.over){state.gamePaused=true;render();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.route==='game'&&!state.game?.over){release();state.gamePaused=true;render();}});
 $('#phone').addEventListener('contextmenu',e=>e.preventDefault());
