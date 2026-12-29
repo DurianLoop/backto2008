@@ -1,38 +1,36 @@
-# Return to 2008 · 怀旧电脑桌面
+# 口袋里的 2008 · 按键手机
 
-复用原站可公开获取的前端部署代码，并已整理对应静态资源，可继续在浏览器端开发。
+把当年在按键手机上发短信、逛 QQ 的日常，放回一台可以亲手操作的老式手机里。页面优先适配手机全屏，主要通过机身上的导航键、软键和九宫格数字键操作。
 
-## 运行
+| 待机画面 | 功能菜单 | 九宫格输入 |
+| --- | --- | --- |
+| ![手机待机画面](phone/screenshots/phone-fullscreen.jpg) | ![手机功能菜单](phone/screenshots/menu.jpg) | ![短信输入与 T9 候选词](phone/screenshots/sms-typing.jpg) |
 
-macOS 双击 `启动.command`，然后打开 http://127.0.0.1:8765/ 。或在本目录运行：
+**[打开在线体验](https://backto2008-keypad-phone.netlify.app/)** · **[查看 mobile-keypad-phone 分支](https://github.com/DurianLoop/backto2008/tree/mobile-keypad-phone)**
 
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1
-```
+## 机身按键
 
-停止服务时按 Control+C。ES 模块页面需要通过 HTTP 打开，不能用 `file://` 双击 `index.html`。
+- 长按顶部电源键开机；五向键移动，中间键确认，左右软键执行屏幕下方提示的操作。
+- 九宫格按键可输入号码、联系人和短信；支持拼音 T9、abc 多次按键及数字模式。比如按 6 4 4 2 6，再按中间键，可输入“你好”。
+- 手机 QQ 包含登录选项、好友/最近/群组、分组管理和聊天记录等页面；号码簿、通话记录、短信、设置和小游戏也可通过按键探索。
 
-## AI 聊天和部署配置
+## 本地预览
 
-QQ 好友私聊、群聊和主动搭话会调用 `/.netlify/functions/chat`。函数将请求转发到 OpenAI 兼容接口，浏览器不会接触 API 密钥。Netlify 站点需设置环境变量 `OPENAI_API_KEY`；可选设置 `OPENAI_BASE_URL`（默认 `https://ss2a.top/v1`）和 `OPENAI_MODEL`（默认 `gpt-6.1-sol`），再重新部署。
+无需安装依赖。在仓库根目录运行：
 
-本地静态 HTTP 服务不运行 Netlify Function；本地 AI 聊天需使用 `netlify dev`，并通过本机环境变量注入 `OPENAI_API_KEY`，不要把密钥写进文件或提交到 Git。
+~~~sh
+npm test
+node phone/build.mjs
+python3 -m http.server 8765 --bind 127.0.0.1 --directory phone/dist
+~~~
 
-## 已收集资源
+然后打开 <http://127.0.0.1:8765/>。按 Control+C 停止本地服务。phone/README.md 提供更详细的按键说明、项目结构与历史资料来源。
 
-- 桌面壁纸、开始菜单、应用图标、广告和系统通知素材
-- QQ 好友头像、工具图标、表情、字体和登录/消息/系统提示音
-- IE/QQ 空间、纸牌、附件、千千静听、暴风影音和安全卫士的前端模块与皮肤
-- 原站 CSS 中引用的本地图片均已核对存在；主页面和 QQ 登录状态已在本地浏览器加载确认
+## 还原依据与范围
 
-移动端沿用原站自带的窄屏媒体查询和容器查询，窗口会按视口缩放。外部链接、网络服务和原站后端功能仍需要网络及对应服务支持。
+手机 QQ 的选项、标签、好友分组和快捷操作参考了同期公开资料；机身外壳不对应某一具体型号。提示音为原创电子音，不复刻品牌开机旋律。联系人和消息保存在浏览器本地；网页不会登录真实 QQ、发送真实短信或拨打电话。
 
+- [新浪科技转载 IT168：《三大手机版聊天软件评测》 (2008-12-03)](https://tech.sina.com.cn/s/2008-12-03/09132620935.shtml)
+- [新浪科技：手机 QQ 2008-09-24 更新到 Beta2](https://tech.sina.com.cn/h/2008-09-24/0936816024.shtml)
 
-## 发布
-
-- GitHub: `https://github.com/DurianLoop/Invitation_from_2008`
-- Netlify: 现有项目 `backto2008`，站点为 `https://backto2008.netlify.app/`
-- 生产环境只设置 `OPENAI_API_KEY`、可选 `OPENAI_BASE_URL` 和 `OPENAI_MODEL`；密钥不要写入仓库。
-- 由于 API 密钥曾在聊天消息中暴露，发布后应立即到 API 提供方撤销并重新生成，再更新 Netlify 环境变量。
-
-部署前运行 `npm test` 和 `npm run build`。
+本分支将手机站作为独立 Netlify 站点发布，不改动 main 分支上的怀旧电脑桌面.
