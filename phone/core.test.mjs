@@ -43,6 +43,9 @@ test('traditional keypad multi-tap cycles letters and commits a new key', () => 
 test('pinyin digit conversion and basic candidates are available offline', () => {
   assert.equal(candidates('64')[0], '你');
   assert.ok(candidates('64426').includes('你好'));
+  assert.equal(candidates('6442662')[0], '你好吗');
+  assert.equal(candidates('92462')[0], '在吗');
+  assert.equal(candidates('92626')[0], '晚安');
 });
 
 test('contact form validation accepts local phone numbers only after a name is supplied', () => {

@@ -22,12 +22,19 @@ const ICONS = {
   snake: '<svg viewBox="0 0 40 40" fill="none"><rect x="4" y="5" width="32" height="30" fill="#d5e4c8" stroke="#657d57"/><path d="M10 11h6v5h6v6h6v6h5" stroke="#527d39" stroke-width="4" stroke-linejoin="round" stroke-linecap="square"/><circle cx="32" cy="14" r="2.5" fill="#d27654"/></svg>',
   bricks: '<svg viewBox="0 0 40 40" fill="none"><rect x="7" y="6" width="11" height="6" rx="1" fill="#e59072"/><rect x="21" y="6" width="11" height="6" rx="1" fill="#e8c37b"/><rect x="7" y="15" width="11" height="6" rx="1" fill="#9abe8d"/><rect x="21" y="15" width="11" height="6" rx="1" fill="#8ab3ca"/><path d="M9 31h22" stroke="#51768e" stroke-width="3"/><circle cx="19" cy="25" r="2.5" fill="#4a7291"/></svg>',
   flight: '<svg viewBox="0 0 40 40" fill="none"><path d="m20 4 5 13 10 5v4l-10-2-1 8 4 3v2l-8-2-8 2v-2l4-3-1-8-10 2v-4l10-5z" fill="#f4f5e5" stroke="#647e72" stroke-width="1.5"/><path d="M17 6h6v4h-6z" fill="#df8875"/></svg>',
+  media: '<svg viewBox="0 0 40 40" fill="none"><rect x="7" y="4" width="26" height="32" rx="3" fill="#d9edf5" stroke="#4b7187" stroke-width="1.5"/><path d="M14 9h12v14l-3-2-3 2-3-2-3 2z" fill="#5597b8"/><circle cx="20" cy="29" r="3" fill="#7ba6b8"/></svg>',
+  calendar: '<svg viewBox="0 0 40 40" fill="none"><rect x="5" y="7" width="30" height="28" rx="2" fill="#f4f8f5" stroke="#507b91" stroke-width="1.5"/><path d="M5 13h30" stroke="#477b9d" stroke-width="6"/><path d="M12 4v7m16-7v7" stroke="#426278" stroke-width="2"/><path d="M11 19h3m5 0h3m5 0h3m-19 6h3m5 0h3m5 0h3m-19 6h3m5 0h3" stroke="#6c90a1" stroke-width="2"/></svg>',
+  calculator: '<svg viewBox="0 0 40 40" fill="none"><rect x="7" y="4" width="26" height="32" rx="2" fill="#dce8ee" stroke="#4a7187" stroke-width="1.5"/><rect x="11" y="8" width="18" height="7" fill="#eaf3e6" stroke="#72927f"/><path d="M12 20h4m4 0h4m4 0h1m-17 6h4m4 0h4m4 0h1m-17 6h4m4 0h4m4 0h1" stroke="#5a7888" stroke-width="2" stroke-linecap="round"/></svg>',
+  gallery: '<svg viewBox="0 0 40 40" fill="none"><rect x="5" y="6" width="30" height="28" rx="2" fill="#e7f2f7" stroke="#527b8f" stroke-width="1.5"/><circle cx="26" cy="14" r="3" fill="#e5bf6d"/><path d="m8 29 8-9 5 5 4-4 7 8v2H8z" fill="#70a3a5" stroke="#4e828a" stroke-width="1.2"/></svg>',
+  browser: '<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15" fill="#dceef2" stroke="#477b90" stroke-width="1.5"/><path d="M5 20h30M20 5c5 5 7 10 7 15s-2 10-7 15c-5-5-7-10-7-15s2-10 7-15z" stroke="#5688a0" stroke-width="1.3"/><path d="M9 12h22M9 28h22" stroke="#82a9b5"/></svg>',
+  alarm: '<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="22" r="13" fill="#e5eff2" stroke="#527689" stroke-width="1.6"/><path d="M20 13v9l6 4" stroke="#477991" stroke-width="2" stroke-linecap="round"/><path d="M8 10 4 5m28 5 4-5" stroke="#6d8896" stroke-width="3" stroke-linecap="round"/></svg>',
   avatar: '<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="7" fill="#f0c1a4"/><path d="M12 14c0-11 17-12 17 0q-4-3-9-4-2 4-8 4" fill="#3b3b44"/><path d="M7 37q1-14 13-14t13 14" fill="#719bb2"/><path d="M17 16h.5m5 0h.5" stroke="#4c4544" stroke-linecap="round"/><path d="M18 20q2 2 4 0" stroke="#b87266" stroke-linecap="round"/></svg>',
 };
 const titles = {
   standby: '', menu: '主菜单', messages: '信息', recipients: '选择收件人', smsView: '收件箱', smsDetail: '收到的信息', smsCompose: '写信息',
   contacts: '通讯录', contactDetail: '联系人', addContact: '新增联系人', qq: '手机QQ', qqChat: 'QQ 聊天', games: '游戏', game: '游戏', calls: '通话记录',
-  call: '呼叫号码', settings: '设置', wallpaper: '壁纸', confirm: '请确认', qqLogin: '手机QQ',
+  call: '呼叫号码', settings: '设置', wallpaper: '图像', confirm: '请确认', qqLogin: '手机QQ',
+  media: '多媒体', calendar: '日历', calculator: '计算器', gallery: '图像', browser: '网络服务', alarm: '闹钟',
 };
 const ROUTES = new Set([...Object.keys(titles), 'boot']);
 let saved = null;
@@ -64,12 +71,21 @@ const state = {
   poweredAt: 0,
   lastClock: '',
   deleteContact: '',
+  calc: { display: '0', first: null, op: '+', replace: true },
+  calendarShift: 0,
+  webPage: '',
+  mediaPlaying: false,
+  qqTab: 0,
+  qqCollapsed: { friends: false, strangers: true, blacklist: true, mobile: true },
+  qqCredentials: { account: '', password: '' },
+  qqLoginFocus: 0,
+  qqPrefs: { remember: false, invisible: false, silent: false, groups: true, blockMedia: true },
 };
 const buddies = [
-  { id: 'xiaoyu', name: '小宇', face: 'avatar', status: '在线 · 忙碌' },
-  { id: 'orange', name: '橘子海', face: 'avatar', status: '在线 · Q我吧' },
-  { id: 'ajie', name: '同桌阿杰', face: 'avatar', status: '4分钟前在线' },
-  { id: 'class', name: '初二（3）班', face: 'message', status: '5位群友在线' },
+  { id: 'xiaoyu', name: '小宇', face: 'avatar', online: true, signature: '下课一起去小卖部吗' },
+  { id: 'orange', name: '橘子海', face: 'avatar', online: true, member: true, signature: '先写作业，晚点聊' },
+  { id: 'ajie', name: '同桌阿杰', face: 'avatar', online: false, qzone: true, signature: '刚刚上线过' },
+  { id: 'class', name: '初中同学群', face: 'message', online: true, signature: '群消息', group: true },
 ];
 const escape = esc;
 
@@ -115,7 +131,7 @@ function contactByNumber(number) { return data.contacts.find(c => c.number === n
 function syncEditor() {
   const field=$('.editor-text'); if(field&&state.input){const limit=state.input.type==='contact'?(state.input.field==='number'?24:16):200;state.input.value=state.input.value.slice(0,limit);field.value=state.input.value;}
   const count=$('.editor-label span:last-child');if(count&&field)count.textContent=`${state.input.value.length}/${state.input.type==='contact'?(state.input.field==='number'?24:16):200}`;
-  const candidatesBox=$('.candidate-list');if(candidatesBox)candidatesBox.innerHTML=candidates(state.candidateDigits).map((word,i)=>`<b class="${i===state.candidateChoice?'chosen':''}">${escape(word)}</b>`).join('');
+  const candidatesBox=$('.candidate-list');if(candidatesBox)candidatesBox.innerHTML=candidates(state.candidateDigits).map((word,i)=>`<b class="${i===state.candidateChoice?'chosen':''}"><small>${i+1}</small>${escape(word)}</b>`).join('')||'<span class="candidate-empty">按 2–9 输入拼音码</span>';
   const digits=$('.input-status span:last-child');if(digits)digits.textContent=state.candidateDigits||'＃切换';
 }
 function acceptCandidate() {
@@ -150,6 +166,7 @@ function home() { cancelGame(); state.route = 'standby'; state.input = null; sta
 function back() {
   if (state.route === 'standby') { setRoute('menu'); return; }
   if (state.route === 'menu') { home(); return; }
+  if(state.route==='browser'&&state.webPage){state.webPage='';renderUtility('browser');return;}
   const destination = {
     contacts: 'menu', contactDetail: 'contacts', addContact: 'contacts',
     messages: 'menu', recipients: 'messages', smsView: 'messages', smsDetail: 'smsView', smsCompose: state.composeReturn || 'messages',
@@ -189,13 +206,19 @@ function appRows(route) {
     for (const m of data.sms) { const key = m.number; const old = groups.get(key); if (!old || m.time >= old.last.time) groups.set(key, { name: m.from, number: m.number, last: m }); }
     return [...groups.values()].map(g => ({ label: g.name, sub: `${g.last.time}　${g.last.text}`, action: () => setRoute('smsView', { phoneNumber: g.number }) }));
   }
-  if (route === 'qq') return buddies.map(b => ({ label: b.name, sub: b.status, icon: icon(b.face), action: () => openChat(b.id) }));
+  if (route === 'qq') return qqRows().filter(row => row.kind === 'friend').map(b => ({ label: b.name, sub: b.signature, icon: icon(b.face), action: () => openChat(b.id) }));
   if (route === 'games') return [
     { label: '贪吃蛇', sub: `纪录 ${data.scores.snake}`, icon: icon('snake'), action: () => startGame('snake') },
     { label: '打砖块', sub: `纪录 ${data.scores.bricks}`, icon: icon('bricks'), action: () => startGame('bricks') },
     { label: '像素飞行', sub: `纪录 ${data.scores.flight}`, icon: icon('flight'), action: () => startGame('flight') },
   ];
   if (route === 'calls') return data.calls.map(c => ({ label: c.name, sub: `${c.time}　${c.number}`, icon: icon('avatar'), action: () => call(c.name, c.number) }));
+  if (route === 'gallery') return [0,1,2].map(i => ({ label: `壁纸 ${i+1}`, sub: i===data.wallpaper?'当前壁纸':'设为待机画面', icon: icon('gallery'), action: () => { data.wallpaper=i; save(); render(); } }));
+  if (route === 'browser') return [
+    { label: '移动梦网', sub: '书签', icon: icon('browser'), action: () => { state.webPage='移动梦网'; render(); } },
+    { label: '手机QQ', sub: '书签', icon: icon('qq'), action: () => { state.webPage='手机QQ'; render(); } },
+    { label: '同学录', sub: '书签', icon: icon('contacts'), action: () => { state.webPage='同学录'; render(); } },
+  ];
   if (route === 'settings') return [
     { label: `提示音　${data.sound ? '开启' : '关闭'}`, icon: data.sound ? '♪' : '♫', action: () => { data.sound = !data.sound; save(); render(); } },
     { label: '壁纸', sub: `蓝色 ${data.wallpaper + 1} / 3`, icon: '▧', action: () => { data.wallpaper = (data.wallpaper + 1) % 3; save(); render(); } },
@@ -205,15 +228,92 @@ function appRows(route) {
 function menuIndex() { return markSelected('menu', APPS.length); }
 function renderMenu() {
   const index = menuIndex();
-  const body = `<div class="menu-name">主菜单　${index+1} / ${APPS.length}</div><div class="app-grid">${APPS.map((app, i) => `<div class="app-cell ${i === index ? 'selected' : ''}" aria-current="${i === index}">${icon(app.icon)}<span>${app.name}</span></div>`).join('')}</div>`;
-  inScreen('菜单', body, '打开', '选择', '返回', 'menu-body');
+  const current=APPS[index];
+  const body = `<div class="app-grid">${APPS.map((app, i) => `<div class="app-cell ${i === index ? 'selected' : ''}" aria-current="${i === index}">${icon(app.icon)}<span>${app.name}</span></div>`).join('')}</div><div class="menu-name">${current.name}　${index+1} / ${APPS.length}</div>`;
+  inScreen('主菜单', body, '选择', '', '退出', 'menu-body');
+}
+function renderCalendar() {
+  const date=new Date(2008,7+state.calendarShift,1), year=date.getFullYear(), month=date.getMonth();
+  const first=date.getDay(), days=new Date(year,month+1,0).getDate();
+  const cells=Array.from({length:42},(_,i)=>{const day=i-first+1;if(day<1||day>days)return '<td></td>';return `<td class="${year===2008&&month===7&&day===9?'today':''}">${day}</td>`;}).join('');
+  const rows=Array.from({length:6},(_,r)=>`<tr>${cells.slice(r*0,r*0)}</tr>`);
+  const grid=Array.from({length:6},(_,r)=>`<tr>${Array.from({length:7},(_,c)=>{const day=r*7+c-first+1;return day<1||day>days?'<td></td>':`<td class="${year===2008&&month===7&&day===9?'today':''}">${day}</td>`;}).join('')}</tr>`).join('');
+  inScreen('日历', `<div class="calendar-heading"><span>◂</span><strong>${year}年${month+1}月</strong><span>▸</span></div><table class="calendar"><thead><tr>${['日','一','二','三','四','五','六'].map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${grid}</tbody></table><div class="calendar-foot">${year===2008&&month===7?'8月9日　星期六':''}</div>`, '选项', '查看', '返回');
+}
+function renderCalculator() {
+  const c=state.calc;
+  inScreen('计算器', `<div class="calculator"><div class="calc-memory">${c.first===null?'计算结果':`${c.first} ${c.op}`}</div><div class="calc-display">${escape(c.display)}</div><div class="calc-operators"><span class="chosen">＋</span><span>－</span><span>×</span><span>÷</span></div><div class="calc-help">数字键输入　＃切换运算　中间键计算</div></div>`, '清除', c.op, '返回');
+}
+function renderUtility(route) {
+  if(route==='calendar')return renderCalendar();
+  if(route==='calculator')return renderCalculator();
+  if(route==='gallery')return renderList('gallery');
+  if(route==='browser'&&state.webPage){
+    inScreen(state.webPage, `<div class="wap-page"><div class="wap-logo">${state.webPage==='手机QQ'?'QQ':'移动梦网'}</div><div class="wap-address">wap.${state.webPage==='手机QQ'?'qq':'monternet'}.cn</div><div class="screen-empty">无法连接到网络<br>请检查网络设置</div></div>`, '书签', '', '返回');return;
+  }
+  if(route==='browser')return renderList('browser');
+  if(route==='alarm'){
+    inScreen('闹钟', `<div class="alarm-clock">${data.alarm?'07:00':'--:--'}</div><div class="alarm-days">${data.alarm?'工作日　重复':'闹钟已关闭'}</div><div class="screen-empty">${data.alarm?'铃声：标准':'左软键开启闹钟'}</div>`, data.alarm?'关闭':'开启', '设置', '返回');return;
+  }
+  if(route==='media'){
+    inScreen('音乐播放器', `<div class="media-cover"><span>♪</span><small>存储卡音乐</small></div><div class="media-track">${state.mediaPlaying?'正在播放':'没有曲目'}</div>`, state.mediaPlaying?'暂停':'播放', '选项', '返回');return;
+  }
+}
+function calculatorKey(key) {
+  const c=state.calc;
+  if(/^\d$/.test(key)){c.display=c.replace?key:(c.display==='0'?key:c.display+key).slice(0,12);c.replace=false;renderCalculator();return;}
+  if(key==='#'){const ops=['+','−','×','÷'];if(c.first===null){c.first=Number(c.display);c.op='+';}else c.op=ops[(ops.indexOf(c.op)+1)%ops.length];c.replace=true;renderCalculator();return;}
+  if(key==='*'||key==='softleft'){state.calc={display:'0',first:null,op:'+',replace:true};renderCalculator();return;}
+  if(key==='ok'){
+    if(c.first===null){c.first=Number(c.display);c.replace=true;renderCalculator();return;}
+    const b=Number(c.display), a=c.first, result=c.op==='+'?a+b:c.op==='−'?a-b:c.op==='×'?a*b:b===0?'错误':a/b;
+    c.display=String(typeof result==='number'?Number(result.toFixed(8)):result);c.first=null;c.replace=true;renderCalculator();
+  }
 }
 function renderList(route) {
   const rows = appRows(route); const index = markSelected(route, rows.length);
   const markup = rows.length ? rows.map((row, i) => `<div class="list-row ${route === 'games' ? 'game-list-row' : ''} ${i === index ? 'selected' : ''}" aria-current="${i === index}">${row.icon ? `<span class="row-icon">${row.icon}</span>` : ''}<span class="row-label">${escape(row.label)}${row.sub ? `<small>${escape(row.sub)}</small>` : ''}</span><span class="row-arrow">›</span></div>`).join('') : '<div class="screen-empty">这里还没有记录</div>';
-  const left = route === 'contacts' ? '新增' : route === 'messages' ? '新建' : route === 'qq' ? '在线' : route === 'games' ? '打开' : '';
+  const left = route === 'contacts' ? '新增' : route === 'messages' ? '新建' : route === 'qq' ? '在线' : route === 'games' ? '打开' : route === 'gallery' ? '设为' : route === 'browser' ? (state.webPage?'打开':'选项') : '';
   inScreen(titles[route], markup, left, '选择', '返回');
   $('.list-row.selected', screen)?.scrollIntoView({ block: 'nearest' });
+}
+const qqTabNames = ['好友', '最近', '群组'];
+function qqRows() {
+  if (state.qqTab === 1) {
+    const recent = buddies.filter(b => data.chats[b.id]?.length).sort((a, b) => {
+      const ta = data.chats[a.id]?.at(-1)?.time || '', tb = data.chats[b.id]?.at(-1)?.time || '';
+      return tb.localeCompare(ta);
+    });
+    return recent.map(b => ({ kind: 'friend', ...b }));
+  }
+  if (state.qqTab === 2) return [{ kind: 'friend', ...buddies.find(b => b.id === 'class') }];
+  const rows = [
+    { kind: 'section', id: 'friends', label: '我的好友', count: 3 },
+    ...(state.qqCollapsed.friends ? [] : buddies.filter(b => !b.group).map(b => ({ kind: 'friend', ...b }))),
+    { kind: 'section', id: 'strangers', label: '陌生人' },
+    ...(state.qqCollapsed.strangers ? [] : [{ kind: 'empty', label: '暂无陌生人' }]),
+    { kind: 'section', id: 'blacklist', label: '黑名单' },
+    ...(state.qqCollapsed.blacklist ? [] : [{ kind: 'empty', label: '暂无黑名单联系人' }]),
+    { kind: 'section', id: 'mobile', label: '在线手机QQ' },
+    ...(state.qqCollapsed.mobile ? [] : buddies.filter(b => b.online).map(b => ({ kind: 'friend', ...b }))),
+  ];
+  return rows;
+}
+function renderQQ() {
+  const rows = qqRows(), selected = markSelected('qq', rows.length);
+  const profile = `<div class="qq-self"><span class="qq-self-icon">${icon('qq')}</span><span class="qq-self-copy"><b>${escape(data.nickname)}</b><small><i class="qq-online-dot"></i>在线　个性签名：今天也要开心</small></span><span class="qq-self-arrow">›</span></div>`;
+  const tabs = `<div class="qq-home-tabs">${qqTabNames.map((name, i) => `<span class="${i === state.qqTab ? 'active' : ''}">${name}</span>`).join('')}</div>`;
+  let bodyRows;
+  if (!rows.length) bodyRows = '<div class="qq-empty">暂无最近联系人<br><small>与好友开始一次聊天后，会显示在这里</small></div>';
+  else bodyRows = rows.map((row, i) => {
+    const active = i === selected ? 'selected' : '';
+    if (row.kind === 'section') return `<div class="qq-group-row ${active}"><span class="qq-disclosure">${state.qqCollapsed[row.id] ? '＋' : '－'}</span><b>${escape(row.label)}</b>${row.count ? `<small>${row.count}</small>` : ''}</div>`;
+    if (row.kind === 'empty') return `<div class="qq-empty-row ${active}">${escape(row.label)}</div>`;
+    return `<div class="qq-friend-row ${active}"><span class="qq-friend-avatar ${row.online ? 'is-online' : 'is-away'}">${icon(row.face)}</span><span class="qq-friend-copy"><b class="${row.member ? 'qq-member' : ''}">${escape(row.name)}</b><small>${escape(row.signature)}${row.qzone ? '　<span class="qq-qzone">空</span>' : ''}</small></span><i class="qq-presence ${row.online ? 'online' : ''}"></i></div>`;
+  }).join('');
+  const hint = state.qqTab === 0 ? '* 收起分组　# 展开分组' : '左右切换标签　5 打开消息';
+  inScreen('手机QQ', `${profile}${tabs}<div class="qq-home-list" id="qq-home-list">${bodyRows}</div><div class="qq-home-hint">${hint}</div>`, '菜单', '操作', '返回');
+  $('.qq-home-list .selected', screen)?.scrollIntoView({ block: 'nearest' });
 }
 function contactActions(contact) { return [
   { label: '拨打电话', icon: '☎', action: () => call(contact.name, contact.number) },
@@ -239,11 +339,16 @@ function renderSmsDetail() {
 function renderInput() {
   const input = state.input; if (!input) return;
   const label = input.type === 'contact' ? (input.field === 'name' ? '姓名' : '电话号码') : input.type === 'sms' ? `发送给 ${state.composeName || '好友'}` : 'QQ消息';
-  const placeholder = input.field === 'number' ? '输入电话号码' : '按九宫格写字';
-  const body = `<div class="editor-label"><span>${escape(label)}</span><span>${input.value.length}/${input.type === 'contact' ? (input.field === 'number' ? 24 : 16) : 200}</span></div><textarea class="editor-text ${input.type === 'contact' ? 'short' : ''}" readonly tabindex="-1" aria-readonly="true">${escape(input.value)}</textarea><div class="input-status"><span>${input.mode === 'pinyin' ? '拼音' : input.mode === 'abc' ? 'abc' : '123'}</span><span>${escape(state.candidateDigits)}</span></div><div class="candidate-box"><div class="candidate-list">${candidates(state.candidateDigits).map((v,i) => `<b class="${i === state.candidateChoice ? 'chosen' : ''}">${escape(v)}</b>`).join('')}</div></div>`;
-  const left = input.type === 'contact' && input.field === 'name' ? '下一个' : input.type === 'contact' ? '保存' : input.type === 'sms' ? '发送' : '发送';
-  inScreen(titles[state.route], body, left, state.candidateDigits ? '选词' : '确认', '返回', 'editor-body');
+  const limit=input.type==='contact'?(input.field==='number'?24:16):200;
+  const placeholder=input.field==='number'?'输入电话号码':'可直接键入，或按九宫格输入';
+  const choices=candidates(state.candidateDigits);
+  const body = `<div class="editor-label"><span>${escape(label)}</span><span class="editor-count">${input.value.length}/${limit}</span></div><textarea id="editor-text" class="editor-text ${input.type==='contact'?'short':''}" aria-label="${escape(label)}" placeholder="${placeholder}" maxlength="${limit}" spellcheck="false">${escape(input.value)}</textarea><div class="input-status"><span>${input.mode==='pinyin'?'拼音 T9':input.mode==='abc'?'abc 多次按键':'123 数字'}</span><span>${escape(state.candidateDigits)}</span></div><div class="candidate-box"><div class="candidate-list">${choices.map((word,i)=>`<b class="${i===state.candidateChoice?'chosen':''}"><small>${i+1}</small>${escape(word)}</b>`).join('')||'<span class="candidate-empty">按 2–9 输入拼音码</span>'}</div><div class="editor-help">中间键选词　0 上屏空格　＃切换输入法</div></div>`;
+  const left = input.type==='contact'&&input.field==='name'?'下一项':input.type==='contact'?'保存':'发送';
+  inScreen(titles[state.route], body, left, state.candidateDigits?'选词':'', '返回', 'editor-body');
+  const field=$('#editor-text');
+  field?.addEventListener('input',()=>{if(!state.input)return;state.input.value=field.value.slice(0,limit);state.candidateDigits='';state.candidateChoice=0;state.pendingTap=null;syncEditor();});
 }
+
 function initContact(contact = null) {
   setRoute('addContact', { input: { type: 'contact', mode: 'pinyin', value: contact?.name || '', name: contact?.name || '', number: contact?.number || '', field: 'name', existingId: contact?.id || null } });
 }
@@ -252,21 +357,28 @@ function compose(name, number, from = 'messages') {
 }
 function openChat(id) {
   state.qqId = id;
-  if (!data.chats[id]) data.chats[id] = [{ me: false, text: id === 'class' ? '阿杰：明天别忘了带同学录。\n小宇：第一页写什么啊？\n橘子海：写下我们毕业以后还要见面。' : id === 'orange' ? '放暑假了。树上的蝉好像比去年更大声。\n等开学，我们一起去看海，好不好？' : id === 'ajie' ? '借你看的漫画我带来了，别告诉班主任哈哈。\n对了，明天放学一起去买冰棒？' : '你上线啦！今天的数学作业写完没？\n我最后一道题不会，明天借我看看吧～', time: '16:32' }];
+  if (!data.chats[id]) data.chats[id] = [];
   save(); setRoute('qqChat');
 }
 function renderQQLogin() {
-  inScreen('手机QQ', `<div class="qq-login">${icon('qq')}<div class="qq-heading">QQ <small>2008</small></div><div class="qq-account"><span>QQ号码</span><b>10086****</b></div><div class="qq-account"><span>昵称</span><b>${escape(data.nickname)}</b></div><div class="qq-check">✓　隐身登录</div><div class="qq-check">✓　静音登录</div><div class="qq-check">✓　屏蔽图片</div></div>`, '登录', '选择', '返回');
+  const focus = state.qqLoginFocus;
+  const options = [
+    ['remember', '记住密码'], ['invisible', '隐身登录'], ['silent', '静音登录'],
+    ['groups', '接收群消息'], ['blockMedia', '屏蔽图片语音'],
+  ];
+  const fields = `<div class="qq-auth-field ${focus === 0 ? 'focused' : ''}"><span>帐号</span><b>${escape(state.qqCredentials.account) || '请输入QQ号码'}</b></div><div class="qq-auth-field ${focus === 1 ? 'focused' : ''}"><span>密码</span><b>${state.qqCredentials.password ? '●'.repeat(Math.min(12, state.qqCredentials.password.length)) : '请输入密码'}</b></div>`;
+  const checks = options.map(([key, label], i) => `<div class="qq-auth-option ${focus === i + 2 ? 'focused' : ''}"><i>${state.qqPrefs[key] ? '✓' : ''}</i>${label}</div>`).join('');
+  const body = `<div class="qq-auth"><div class="qq-auth-brand"><span>${icon('qq')}</span><b>手机QQ</b><small>2008 Beta2</small></div>${fields}<div class="qq-auth-options">${checks}</div></div>`;
+  inScreen('用户登录', body, '切换', '', '登录');
 }
 function renderChat() {
   const buddy = buddies.find(b => b.id === state.qqId) || buddies[0];
   const messages = data.chats[buddy.id] || [];
-  const body = `<div class="qq-tabs"><span>${buddy.name}</span><span>消息</span></div><div class="chat-log" id="chat-log">${messages.map(m => `<div class="chat-message ${m.me ? 'me' : ''}"><div class="sender">${escape(m.me ? data.nickname : buddy.name)}　${escape(m.time || '')}</div><div class="chat-text">${escape(m.text)}</div></div>`).join('')}${state.typing ? '<div class="chat-message typing">好友正在输入……</div>' : ''}</div>`;
-  inScreen(buddy.name, body, '发送', '选择', '返回');
+  const body = `<div class="qq-chat-person"><span class="qq-friend-avatar ${buddy.online ? 'is-online' : 'is-away'}">${icon(buddy.face)}</span><span><b>${escape(buddy.name)}</b><small>${buddy.group ? '群消息' : buddy.online ? '在线' : '离线'}</small></span><span class="qq-chat-menu">选项　⌄</span></div><div class="qq-chat-record-label">聊天记录</div><div class="chat-log" id="chat-log">${messages.length ? messages.map(m => `<div class="chat-message ${m.me ? 'me' : ''}"><div class="sender">${escape(m.me ? data.nickname : m.from || buddy.name)}　${escape(m.time || '')}</div><div class="chat-text">${escape(m.text)}</div></div>`).join('') : '<div class="qq-no-record">暂无聊天记录</div>'}</div><div class="qq-chat-foot">* 表情　# 常用语</div>`;
+  inScreen('手机QQ', body, '写消息', '记录', '返回');
   const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight;
 }
 function beginChatInput() {
-  if (state.qqId === 'class') { notify('去好友列表里找一位老朋友聊聊'); return; }
   const buddy = buddies.find(b => b.id === state.qqId);
   setRoute('smsCompose', { composeName: buddy?.name || '好友', composeReturn: 'qqChat', input: { type: 'chat', mode: 'pinyin', value: '' } });
 }
@@ -274,11 +386,7 @@ function sendChat() {
   const text = state.input?.value?.trim(); if (!text) { notify('写一句你想说的话'); return; }
   const id = state.qqId, time = clock(); data.chats[id] ||= [];
   data.chats[id].push({ me: true, text, time }); data.chats[id] = data.chats[id].slice(-80); save();
-  state.input = null; state.typing = true; state.route = 'qqChat'; render();
-  setTimeout(() => {
-    state.typing = false; data.chats[id].push({ me: false, text: replyTo(text,id), time: clock() }); data.chats[id] = data.chats[id].slice(-80); save();
-    if (state.route === 'qqChat' && state.qqId === id) render();
-  }, 850);
+  state.input = null; state.route = 'qqChat'; render(); notify('消息已发送');
 }
 function startGame(gameId) {
   state.activeGame = gameId; state.game = gameId === 'snake' ? createSnake() : gameId === 'bricks' ? createBricks() : createFlight();
@@ -341,7 +449,7 @@ function call(name, number) {
   setRoute('call',{callName:name,phoneNumber:number});
 }
 function renderCall() {
-  inScreen('拨号中', `<div class="call-screen">${icon('avatar')}<div class="call-name">${escape(state.callName || '未命名号码')}</div><div class="call-number">${escape(state.phoneNumber)}</div><div class="call-label">呼叫中 · 模拟</div></div>`, '', '挂机', '挂机');
+  inScreen('拨号中', `<div class="call-screen">${icon('avatar')}<div class="call-name">${escape(state.callName || '未命名号码')}</div><div class="call-number">${escape(state.phoneNumber)}</div><div class="call-label">正在呼叫</div></div>`, '', '挂机', '挂机');
 }
 function editContact(contact) {
   setRoute('addContact',{input:{type:'contact',mode:'pinyin',value:contact.name,name:contact.name,number:contact.number,field:'name',existingId:contact.id}});
@@ -362,14 +470,44 @@ function saveSms() {
   data.sms.unshift({id:id(),from:state.composeName||'好友',number:state.phoneNumber||data.contacts[0]?.number||'13900002008',text,time:clock(),outgoing:true,read:true});
   save();setRoute(state.composeReturn==='contactDetail'?'contactDetail':'messages');notify('信息已发送');
 }
+function openQQHome() {
+  state.qqLogged = true;
+  state.qqTab = 0;
+  setRoute('qq');
+}
+function toggleQQLoginOption() {
+  const key = ['remember', 'invisible', 'silent', 'groups', 'blockMedia'][state.qqLoginFocus - 2];
+  if (!key) return;
+  state.qqPrefs[key] = !state.qqPrefs[key];
+  renderQQLogin();
+}
+function selectQQRow() {
+  const rows = qqRows(), row = rows[markSelected('qq', rows.length)];
+  if (!row) return;
+  if (row.kind === 'section') {
+    state.qqCollapsed[row.id] = !state.qqCollapsed[row.id];
+    renderQQ();
+  } else if (row.kind === 'friend') openChat(row.id);
+}
+function toggleQQGroup(expand) {
+  const row = qqRows()[markSelected('qq', qqRows().length)];
+  if (row?.kind !== 'section') return;
+  state.qqCollapsed[row.id] = !expand;
+  renderQQ();
+}
 function confirmAction() {
   if(state.route==='menu'){
     const app=APPS[menuIndex()];if(!app)return;
     if(app.id==='qq'&&!state.qqLogged){setRoute('qqLogin');return;}
     setRoute(app.id);return;
   }
-  if(state.route==='qqLogin'){state.qqLogged=true;setRoute('qq');notify('登录成功　有 3 位好友在线');return;}
-  if(['contacts','messages','recipients','qq','games','calls','settings'].includes(state.route)){
+  if(state.route==='qqLogin'){
+    if(state.qqLoginFocus >= 2 && state.qqLoginFocus <= 6) toggleQQLoginOption();
+    else openQQHome();
+    return;
+  }
+  if(state.route==='qq'){selectQQRow();return;}
+  if(['contacts','messages','recipients','qq','games','calls','settings','gallery','browser'].includes(state.route)){
     const row=appRows(state.route)[markSelected(state.route,appRows(state.route).length)];row?.action?.();return;
   }
   if(state.route==='contactDetail'){
@@ -388,6 +526,7 @@ function confirmAction() {
     if(state.game.over){startGame(state.activeGame);return;}
     state.gamePaused=!state.gamePaused;render();if(!state.gamePaused)runGame();return;
   }
+  if(state.route==='browser'&&state.webPage){notify('无法连接到网络');return;}
   if(state.route==='confirm'){
     if(markSelected('confirm',2)===0){data.contacts=data.contacts.filter(c=>c.id!==state.deleteContact);save();setRoute('contacts');notify('联系人已删除');}
     else setRoute('contactDetail',{contactId:state.deleteContact});return;
@@ -400,8 +539,13 @@ function softLeft() {
   if(state.route==='messages'){setRoute('recipients');return;}
   if(state.route==='contactDetail'){const c=data.contacts.find(x=>x.id===state.contactId);if(c)call(c.name,c.number);return;}
   if(state.route==='smsView'||state.route==='smsDetail'){compose(contactByNumber(state.phoneNumber)?.name||'',state.phoneNumber);return;}
+  if(state.route==='qqLogin'){if(state.qqLoginFocus>=2&&state.qqLoginFocus<=6)toggleQQLoginOption();return;}
+  if(state.route==='qq'){selectQQRow();return;}
   if(state.route==='qqChat'){beginChatInput();return;}
   if(state.route==='game'){state.gamePaused=!state.gamePaused;render();if(!state.gamePaused)runGame();return;}
+  if(state.route==='calculator'){state.calc={display:'0',first:null,op:'+',replace:true};renderCalculator();return;}
+  if(state.route==='alarm'){data.alarm=!data.alarm;save();renderUtility('alarm');return;}
+  if(state.route==='media'){state.mediaPlaying=!state.mediaPlaying;renderUtility('media');return;}
   if(state.route==='smsCompose'){state.input?.type==='chat'?sendChat():saveSms();return;}
   if(state.route==='addContact'){saveContact();return;}
   confirmAction();
@@ -411,6 +555,51 @@ function handleKey(key) {
   if (!state.powered || state.route === 'boot') return;
   tone(({up:760,down:630,left:590,right:810,ok:920,softleft:850,call:670}[key]||720),.025,.008);
   if(state.route==='game'){gameKey(key);return;}
+  if(state.route==='calculator'){if(key==='softright'){back();return;}if(key==='end'){home();return;}calculatorKey(key);return;}
+  if(state.route==='alarm'&&key==='softleft'){data.alarm=!data.alarm;save();renderUtility('alarm');return;}
+  if(state.route==='media'&&key==='softleft'){state.mediaPlaying=!state.mediaPlaying;renderUtility('media');return;}
+  if(state.input&&['addContact','smsCompose'].includes(state.route)){
+    if(key==='softleft'){if(state.candidateDigits)acceptCandidate();if(state.route==='addContact')saveContact();else state.input?.type==='chat'?sendChat():saveSms();return;}
+    if(key==='softright'){back();return;}
+    if(key==='end'){home();return;}
+    if(/^[0-9]$/.test(key))editDigit(key);
+    else if(key==='#')toggleInputMode();
+    else if(key==='*'){if(state.candidateDigits)acceptCandidate();state.input.value+=['，','。','？','！','、','1'][state.phraseIndex++%6];syncEditor();}
+    else if(key==='left')eraseInput();
+    else if((key==='right'||key==='down')&&state.candidateDigits){const n=candidates(state.candidateDigits).length;if(n)state.candidateChoice=(state.candidateChoice+1)%n;syncEditor();}
+    else if(key==='up'&&state.candidateDigits){const n=candidates(state.candidateDigits).length;if(n)state.candidateChoice=(state.candidateChoice+n-1)%n;syncEditor();}
+    else if(key==='ok'){if(state.candidateDigits)acceptCandidate();else $('#editor-text')?.focus();}
+    return;
+  }
+  if(state.route==='qqLogin'){
+    if(key==='end'){home();return;}
+    if(key==='softright'){openQQHome();return;}
+    if(key==='softleft'){if(state.qqLoginFocus>=2)toggleQQLoginOption();return;}
+    if(key==='up'||key==='left'){state.qqLoginFocus=(state.qqLoginFocus+6)%7;renderQQLogin();return;}
+    if(key==='down'||key==='right'){state.qqLoginFocus=(state.qqLoginFocus+1)%7;renderQQLogin();return;}
+    if(key==='ok'){confirmAction();return;}
+    if(/^\d$/.test(key)&&state.qqLoginFocus<2){
+      const field=state.qqLoginFocus===0?'account':'password';
+      state.qqCredentials[field]=(state.qqCredentials[field]+key).slice(0,24);renderQQLogin();return;
+    }
+    if(key==='*'&&state.qqLoginFocus<2){const field=state.qqLoginFocus===0?'account':'password';state.qqCredentials[field]=state.qqCredentials[field].slice(0,-1);renderQQLogin();return;}
+    if(key==='#'){state.qqLoginFocus=(state.qqLoginFocus+1)%2;renderQQLogin();return;}
+    return;
+  }
+  if(state.route==='qq'){
+    if(key==='end'){home();return;}
+    if(key==='softright'){back();return;}
+    if(key==='softleft'||key==='ok'){selectQQRow();return;}
+    if(key==='left'||key==='right'){
+      state.qqTab=(state.qqTab+(key==='left'?2:1))%3;state.selection.qq=0;renderQQ();return;
+    }
+    if(key==='up'||key==='down'){move('qq',key==='up'?-1:1,qqRows().length);renderQQ();return;}
+    if(key==='*'){toggleQQGroup(false);return;}
+    if(key==='#'){toggleQQGroup(true);return;}
+    if(key==='5'){const row=qqRows()[markSelected('qq',qqRows().length)];if(row?.kind==='friend')openChat(row.id);return;}
+    return;
+  }
+  if(state.route==='qqChat'&&key==='call'){beginChatInput();return;}
   if(key==='end'){home();return;}
   if(key==='softright'){if(state.route==='standby')setRoute('contacts');else back();return;}
   if(key==='softleft'){softLeft();return;}
@@ -419,15 +608,6 @@ function handleKey(key) {
     if(state.route==='standby'){if(state.phoneNumber)call(contactByNumber(state.phoneNumber)?.name||'未命名号码',state.phoneNumber);else setRoute('calls');}
     else if(state.route==='qqChat')beginChatInput();
     else if(state.route==='contactDetail'){const c=data.contacts.find(x=>x.id===state.contactId);if(c)call(c.name,c.number);}
-    return;
-  }
-  if(state.input&&['addContact','smsCompose'].includes(state.route)){
-    if(/^[0-9]$/.test(key))editDigit(key);
-    else if(key==='#')toggleInputMode();
-    else if(key==='*'){if(state.candidateDigits)acceptCandidate();state.input.value+='。';syncEditor();}
-    else if(key==='left')eraseInput();
-    else if(key==='right'&&state.candidateDigits){const n=candidates(state.candidateDigits).length;if(n)state.candidateChoice=(state.candidateChoice+1)%n;syncEditor();}
-    else if(key==='0'){if(!acceptCandidate())state.input.value+=' ';syncEditor();}
     return;
   }
   if(state.route==='standby'&&/^[0-9]$/.test(key)){state.phoneNumber=(state.phoneNumber+key).slice(0,24);renderStandby();return;}
@@ -439,6 +619,8 @@ function handleKey(key) {
     const scrollBox=state.route==='qqChat'?$('#chat-log'):$('#screen-body');
     scrollBox?.scrollBy({top:key==='up'?-100:100,behavior:'instant'});return;
   }
+  if(state.route==='calendar'&&(key==='left'||key==='right')){state.calendarShift+=key==='left'?-1:1;renderCalendar();return;}
+  if(state.route==='qqChat'&&key==='ok'){beginChatInput();return;}
   if(['up','down','left','right'].includes(key)){
     const rows=appRows(state.route);if(rows.length){const horizontal=key==='left'||key==='right';const step=state.route==='menu'?(horizontal?(key==='left'?-1:1):(key==='up'?-3:3)):(key==='up'||key==='left'?-1:1);move(state.route,step,rows.length);render();return;}
     if(state.route==='smsView'){const count=data.sms.filter(m=>m.number===state.phoneNumber).length;move('smsView',key==='up'||key==='left'?-1:1,count);renderSmsView();return;}
@@ -462,7 +644,10 @@ function render(){
   if(state.route==='boot'){renderBoot();return;}
   if(state.route==='standby')return renderStandby();
   if(state.route==='menu')return renderMenu();
-  if(['messages','contacts','qq','games','calls','settings','recipients'].includes(state.route))return renderList(state.route);
+  if(state.route==='browser'&&state.webPage)return renderUtility('browser');
+  if(state.route==='qq')return renderQQ();
+  if(['messages','contacts','games','calls','settings','recipients','gallery','browser'].includes(state.route))return renderList(state.route);
+  if(['media','calendar','calculator','alarm'].includes(state.route))return renderUtility(state.route);
   if(state.route==='contactDetail')return renderContactDetail();
   if(state.route==='smsView')return renderSmsView();
   if(state.route==='smsDetail')return renderSmsDetail();
@@ -496,6 +681,15 @@ powerKey.addEventListener('pointerup',release);powerKey.addEventListener('pointe
 document.addEventListener('pointerdown',e=>{const key=e.target.closest('.hardware');if(!key||key===powerKey)return;const action=key.dataset.key;if(!action)return;key.classList.add('pressed');state.lastButton=key;if(state.route==='game'&&['left','right','4','6'].includes(action)){clearInterval(state.gameTimer);state.gameTimer=setInterval(()=>gameKey(action),105);}});
 document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release);
 document.querySelectorAll('.hardware:not(#power-key)').forEach(key=>key.addEventListener('click',()=>handleKey(key.dataset.key)));
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const editor=$('#editor-text');
+  if(editor&&e.target===editor){if(e.key==='Escape'){editor.blur();e.preventDefault();}return;}
+  const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',Escape:'end',Backspace:'left'};
+  const action=map[e.key]||(/^[0-9]$/.test(e.key)||['*','#'].includes(e.key)?e.key:null);
+  if(action){e.preventDefault();handleKey(action);}
+});
+
 powerKey.addEventListener('click',e=>e.preventDefault());
 window.addEventListener('resize',fitPhone,{passive:true});window.visualViewport?.addEventListener('resize',()=>requestAnimationFrame(fitPhone),{passive:true});window.addEventListener('orientationchange',()=>requestAnimationFrame(fitPhone),{passive:true});
 window.addEventListener('blur',()=>{release();if(state.route==='game'&&!state.game?.over){state.gamePaused=true;render();}});

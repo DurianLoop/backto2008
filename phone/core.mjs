@@ -2,14 +2,20 @@ export const STORAGE_KEY = 'pocket2008.v1';
 export const APPS = [
   { id: 'messages', name: '信息', icon: 'message' },
   { id: 'contacts', name: '通讯录', icon: 'contacts' },
-  { id: 'qq', name: '手机QQ', icon: 'qq' },
-  { id: 'games', name: '游戏', icon: 'games' },
   { id: 'calls', name: '通话记录', icon: 'phone' },
   { id: 'settings', name: '设置', icon: 'settings' },
+  { id: 'qq', name: '手机QQ', icon: 'qq' },
+  { id: 'games', name: '游戏', icon: 'games' },
+  { id: 'media', name: '多媒体', icon: 'media' },
+  { id: 'calendar', name: '日历', icon: 'calendar' },
+  { id: 'calculator', name: '计算器', icon: 'calculator' },
+  { id: 'gallery', name: '图像', icon: 'gallery' },
+  { id: 'browser', name: '网络', icon: 'browser' },
+  { id: 'alarm', name: '闹钟', icon: 'alarm' },
 ];
 export function defaults() {
   return {
-    version: 1, sound: true, wallpaper: 0, nickname: '橘子海', invisible: false,
+    version: 1, sound: true, alarm: true, wallpaper: 0, nickname: '橘子海', invisible: false,
     contacts: [
       { id: 'mom', name: '妈妈', number: '13800002008' },
       { id: 'desk', name: '同桌阿杰', number: '13900002008' },
@@ -30,7 +36,7 @@ export function loadData(raw) {
   try {
     const v = typeof raw === 'string' ? JSON.parse(raw) : raw;
     if (!v || typeof v !== 'object' || v.version !== 1) return base;
-    for (const key of ['sound', 'invisible']) if (typeof v[key] === 'boolean') base[key] = v[key];
+    for (const key of ['sound', 'alarm', 'invisible']) if (typeof v[key] === 'boolean') base[key] = v[key];
     if ([0, 1, 2].includes(v.wallpaper)) base.wallpaper = v.wallpaper;
     base.nickname = shortText(v.nickname, 16) || base.nickname;
     if (Array.isArray(v.contacts)) base.contacts = v.contacts.filter(c => c && typeof c.name === 'string' && typeof c.number === 'string' && c.name.trim() && /^[+\d][\d\s-]{2,23}$/.test(c.number)).slice(0, 200).map(c => ({ id: shortText(c.id, 80), name: shortText(c.name, 24), number: shortText(c.number, 24) }));
@@ -60,7 +66,7 @@ export function multiTap(text, key, last = null, now = Date.now()) {
   return { text: `${cycle ? text.slice(0, -1) : text}${chars[index]}`, last: { key, index, time: now, length: cycle ? text.length : text.length + 1 } };
 }
 const PINYIN = [
-  ['nihao', '你好'], ['zaima', '在吗'], ['dengwoyixia', '等我一下'], ['fangxueyiqizou', '放学一起走'], ['mingtianjian', '明天见'], ['xiakeliao', '下课聊'], ['haha', '哈哈'], ['shoudao', '收到'], ['wo', '我'], ['ni', '你'], ['hao', '好'], ['ma', '吗'], ['de', '的'], ['le', '了'], ['shi', '是'], ['zai', '在'], ['bu', '不'], ['you', '有'], ['ren', '人'], ['men', '们'], ['yi', '一'], ['er', '二'], ['san', '三'], ['si', '四'], ['wu', '五'], ['liu', '六'], ['qi', '七'], ['ba', '八'], ['jiu', '九'], ['ling', '零'], ['tian', '天'], ['ming', '明'], ['jian', '见'], ['xia', '下'], ['ke', '课'], ['shang', '上'], ['xue', '学'], ['fang', '放'], ['jia', '家'], ['deng', '等'], ['lai', '来'], ['qu', '去'], ['ai', '爱'], ['xiang', '想'], ['chi', '吃'], ['fan', '饭'], ['wan', '玩'], ['hui', '回'], ['peng', '朋'], ['you', '友'], ['jie', '杰'], ['yu', '宇'], ['hai', '海'], ['zi', '子'], ['xiao', '小'], ['da', '大'], ['li', '李'], ['wang', '王'], ['zhang', '张'], ['chen', '陈'], ['lin', '林'], ['yang', '杨'], ['liu', '刘'], ['sun', '孙'], ['qing', '晴'], ['an', '安'], ['xin', '心'], ['wen', '文'], ['yu', '雨'], ['chen', '晨'], ['guang', '光'], ['he', '和'], ['shu', '书'], ['ji', '机'], ['dian', '电'], ['hua', '话'], ['zhen', '真'], ['mei', '美'], ['bei', '北'], ['nan', '南'], ['dong', '东'], ['xi', '西'], ['zhao', '赵'], ['wu', '吴'], ['zhou', '周'], ['ma', '马'], ['xu', '徐'], ['hu', '胡'],
+  ['nihao', '你好'], ['nihaoma', '你好吗'], ['nihaoa', '你好啊'], ['zaima', '在吗'], ['dengwoyixia', '等我一下'], ['fangxueyiqizou', '放学一起走'], ['fangxue', '放学'], ['mingtianjian', '明天见'], ['mingtian', '明天'], ['wananshuijiao', '晚安睡觉'], ['wanan', '晚安'], ['zaoshanghao', '早上好'], ['huijia', '回家'], ['xiazaijian', '下次见'], ['xiexie', '谢谢'], ['zaian', '在呀'], ['hao', '好'], ['buhao', '不好'], ['woaini', '我爱你'], ['xiangni', '想你'], ['zuoye', '作业'], ['jiaoyou', '交友'], ['qq', 'QQ'], ['xiakeliao', '下课聊'], ['haha', '哈哈'], ['shoudao', '收到'], ['wo', '我'], ['ni', '你'], ['hao', '好'], ['ma', '吗'], ['de', '的'], ['le', '了'], ['shi', '是'], ['zai', '在'], ['bu', '不'], ['you', '有'], ['ren', '人'], ['men', '们'], ['yi', '一'], ['er', '二'], ['san', '三'], ['si', '四'], ['wu', '五'], ['liu', '六'], ['qi', '七'], ['ba', '八'], ['jiu', '九'], ['ling', '零'], ['tian', '天'], ['ming', '明'], ['jian', '见'], ['xia', '下'], ['ke', '课'], ['shang', '上'], ['xue', '学'], ['fang', '放'], ['jia', '家'], ['deng', '等'], ['lai', '来'], ['qu', '去'], ['ai', '爱'], ['xiang', '想'], ['chi', '吃'], ['fan', '饭'], ['wan', '玩'], ['hui', '回'], ['peng', '朋'], ['you', '友'], ['jie', '杰'], ['yu', '宇'], ['hai', '海'], ['zi', '子'], ['xiao', '小'], ['da', '大'], ['li', '李'], ['wang', '王'], ['zhang', '张'], ['chen', '陈'], ['lin', '林'], ['yang', '杨'], ['liu', '刘'], ['sun', '孙'], ['qing', '晴'], ['an', '安'], ['xin', '心'], ['wen', '文'], ['yu', '雨'], ['chen', '晨'], ['guang', '光'], ['he', '和'], ['shu', '书'], ['ji', '机'], ['dian', '电'], ['hua', '话'], ['zhen', '真'], ['mei', '美'], ['bei', '北'], ['nan', '南'], ['dong', '东'], ['xi', '西'], ['zhao', '赵'], ['wu', '吴'], ['zhou', '周'], ['ma', '马'], ['xu', '徐'], ['hu', '胡'],
 ];
 export const t9Digits = word => [...word.toLowerCase()].map(c => Object.keys(ABC).find(k => ABC[k].includes(c)) || '').join('');
 export function candidates(digits) {
